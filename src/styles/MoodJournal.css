@@ -1,0 +1,246 @@
+:root {
+  --primary: #ff6e06;
+  --glass: rgba(255, 255, 255, 0.8);
+}
+
+.journal-app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+.journal-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.journal-nav h1 span { color: var(--primary); }
+
+.nav-btns button {
+  background: transparent;
+  border: none;
+  margin-left: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #444;
+}
+
+.journal-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.entry-card, .insights-card {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.mood-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.mood-btn {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mood-btn.active {
+  border-color: var(--mood-color);
+  background: #fff8f4;
+  transform: translateY(-5px);
+}
+
+textarea {
+  width: 100%;
+  height: 150px;
+  border-radius: 15px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 20px 0;
+  resize: none;
+  font-family: inherit;
+}
+
+.save-entry-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.animate-in {
+  animation: slideUp 0.5s ease;
+}
+
+/* --- CALENDAR & HISTORY STYLES --- */
+.calendar-card {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 24px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.mood-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 40px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.day-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mood-dot {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.mood-dot.empty {
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px dashed #ccc;
+}
+
+.mood-dot.filled:hover {
+  transform: scale(1.1);
+}
+
+.dot-emoji { font-size: 1.2rem; }
+
+.date-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #888;
+}
+
+.entry-list h4 {
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--primary);
+  width: fit-content;
+}
+
+.history-item {
+  display: flex;
+  gap: 15px;
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.history-emoji { font-size: 1.5rem; }
+
+.history-text strong { color: var(--primary); }
+
+.history-text p {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* --- DANGER ZONE & CONFIRMATION --- */
+.confirm-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.confirm-card h3 {
+  color: #d63031;
+  margin-top: 0;
+}
+
+.confirm-card p {
+  color: #636e72;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.confirm-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  background: #f1f2f6;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.delete-final-btn {
+  flex: 1;
+  padding: 12px;
+  background: #ff7675;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.delete-final-btn:hover {
+  background: #d63031;
+}
+
+/* Add a trigger button in your Nav or Settings */
+.danger-trigger {
+  color: #ff7675 !important;
+  font-size: 0.8rem !important;
+  opacity: 0.7;
+}
+
+.danger-trigger:hover {
+  opacity: 1;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
